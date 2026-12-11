@@ -1,5 +1,13 @@
 # rn-new
 
+## 2.23.4
+
+### Patch Changes
+
+- Updated dependencies [e2878a0]
+- Updated dependencies [be6ec20]
+  - create-expo-stack@2.23.4
+
 ## 2.23.3
 
 ### Patch Changes

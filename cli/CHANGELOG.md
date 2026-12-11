@@ -1,5 +1,12 @@
 # create-expo-stack
 
+## 2.23.4
+
+### Patch Changes
+
+- e2878a0: Quote the project name in every shell command, and stop `--publish` from writing the GitHub CLI token into the project's `.git/config`. Publishing now uses `gh repo create --source . --push`, validates the repository name, and only asks for the `delete_repo` scope when an existing repository is being replaced.
+- be6ec20: Remove the anonymous usage analytics that wrote each run's configuration to a Google Sheet using an embedded Google Cloud service account credential. The CLI no longer embeds any credential or sends usage data.
+
 ## 2.23.3
 
 ### Patch Changes
