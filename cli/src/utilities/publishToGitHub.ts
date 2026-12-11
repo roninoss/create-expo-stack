@@ -1,15 +1,22 @@
 import { GluegunToolbox } from 'gluegun';
-import { execSync } from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const verifyRepoDeleted = (repoName: string): boolean => {
-  try {
-    execSync(`gh repo view ${repoName}`, { stdio: 'ignore' });
-    return false; // Repository still exists
-  } catch (e) {
-    return true; // Repository is deleted
-  }
+// GitHub repository names may only contain ASCII letters, digits, '.', '-' and '_'
+const GITHUB_REPO_NAME = /^[A-Za-z0-9._-]+$/;
+
+// Run commands without a shell so the project name is always passed as a single argument
+const run = (command: string, args: string[]) =>
+  execFileSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+
+const succeeds = (command: string, args: string[]) => spawnSync(command, args, { stdio: 'ignore' }).status === 0;
+
+const repoExists = (repoName: string): boolean => succeeds('gh', ['repo', 'view', repoName]);
+
+const hasDeleteRepoScope = (): boolean => {
+  const result = spawnSync('gh', ['auth', 'status', '-h', 'github.com'], { encoding: 'utf8' });
+  return `${result.stdout}${result.stderr}`.includes('delete_repo');
 };
 
 export const publishToGitHub = async (toolbox: GluegunToolbox, projectName: string): Promise<string | null> => {
@@ -18,36 +25,29 @@ export const publishToGitHub = async (toolbox: GluegunToolbox, projectName: stri
   } = toolbox;
 
   try {
+    if (!GITHUB_REPO_NAME.test(projectName) || projectName === '.' || projectName === '..') {
+      error(`\n"${projectName}" is not a valid GitHub repository name.`);
+      info('Repository names may only contain letters, numbers, ".", "-" and "_".');
+      return null;
+    }
+
     // Check if gh CLI is installed
-    try {
-      execSync('gh --version', { stdio: 'ignore' });
-    } catch (e) {
+    if (!succeeds('gh', ['--version'])) {
       error('\nGitHub CLI (gh) is not installed.');
       info('Please install it from: https://cli.github.com/');
       info('Then run: gh auth login');
       return null;
     }
 
-    // Check if user is authenticated with correct permissions
-    try {
-      const scopes = execSync('gh auth status -t 2>&1', { encoding: 'utf8' });
-      if (!scopes.includes('delete_repo')) {
-        error('\nMissing required GitHub permissions.');
-        info('Please run the following command to grant delete repository permissions:');
-        info('  gh auth refresh -h github.com -s delete_repo');
-        return null;
-      }
-    } catch (e) {
+    // Check if user is authenticated
+    if (!succeeds('gh', ['auth', 'status', '-h', 'github.com'])) {
       error('\nYou are not authenticated with GitHub CLI.');
       info('Please run: gh auth login');
       return null;
     }
 
     // Check if repository already exists
-    try {
-      execSync(`gh repo view ${projectName}`, { stdio: 'ignore' });
-
-      // Repository exists, ask user if they want to delete it
+    if (repoExists(projectName)) {
       const response = await toolbox.prompt.ask({
         type: 'confirm',
         name: 'deleteRepo',
@@ -59,39 +59,41 @@ export const publishToGitHub = async (toolbox: GluegunToolbox, projectName: stri
         return null;
       }
 
-      // Delete the existing repository
+      // Only deleting a repository needs the delete_repo scope
+      if (!hasDeleteRepoScope()) {
+        error('\nMissing required GitHub permissions to delete the existing repository.');
+        info('Please run the following command to grant delete repository permissions:');
+        info('  gh auth refresh -h github.com -s delete_repo');
+        return null;
+      }
+
       info('\nDeleting existing repository...');
-      try {
-        execSync(`gh repo delete ${projectName} --yes`, { stdio: 'ignore' });
-        info('\nExisting repository deleted.');
-
-        // Wait and verify deletion
-        info('Waiting for GitHub to process deletion...');
-        let attempts = 0;
-        const maxAttempts = 5;
-
-        while (attempts < maxAttempts) {
-          await sleep(2000);
-          if (verifyRepoDeleted(projectName)) {
-            break;
-          }
-          attempts++;
-          if (attempts < maxAttempts) {
-            info(`Still waiting for deletion to process... (attempt ${attempts + 1}/${maxAttempts})`);
-          }
-        }
-
-        if (!verifyRepoDeleted(projectName)) {
-          error('\nFailed to delete existing repository. Please try again later or use a different name.');
-          return null;
-        }
-      } catch (e) {
+      if (!succeeds('gh', ['repo', 'delete', projectName, '--yes'])) {
         error('\nFailed to delete existing repository. Please try again later or use a different name.');
         return null;
       }
-    } catch (e) {
-      error('\nFailed to check if repository exists.');
-      return null;
+      info('\nExisting repository deleted.');
+
+      // Wait and verify deletion
+      info('Waiting for GitHub to process deletion...');
+      let attempts = 0;
+      const maxAttempts = 5;
+
+      while (attempts < maxAttempts) {
+        await sleep(2000);
+        if (!repoExists(projectName)) {
+          break;
+        }
+        attempts++;
+        if (attempts < maxAttempts) {
+          info(`Still waiting for deletion to process... (attempt ${attempts + 1}/${maxAttempts})`);
+        }
+      }
+
+      if (repoExists(projectName)) {
+        error('\nFailed to delete existing repository. Please try again later or use a different name.');
+        return null;
+      }
     }
 
     // Ask user if they want the repository to be public or private
@@ -101,73 +103,36 @@ export const publishToGitHub = async (toolbox: GluegunToolbox, projectName: stri
       message: 'Would you like the repository to be public or private?',
       choices: ['public', 'private']
     });
+    const visibility = visibilityResponse.visibility === 'public' ? '--public' : '--private';
 
-    // Creating a new Github repository
-    info('\nCreating new repository...');
-    try {
-      execSync(`gh repo create ${projectName} --${visibilityResponse.visibility}`, { stdio: 'pipe' });
-    } catch (e) {
-      error('\nFailed to create new repository.');
-      return null;
-    }
+    // Handle an existing "origin" remote before creating the repository
+    if (succeeds('git', ['remote', 'get-url', 'origin'])) {
+      const response = await toolbox.prompt.ask({
+        type: 'confirm',
+        name: 'overwriteRemote',
+        message: 'A remote "origin" is already configured. Would you like to overwrite it?'
+      });
 
-    info('\nConfiguring git credentials...');
-    // Get the GitHub CLI token
-    const ghToken = execSync('gh auth token', { encoding: 'utf8' }).trim();
-
-    // Configure git to use the GitHub CLI token
-    execSync(`git config --local credential.helper ''`, { stdio: 'ignore' });
-    execSync(
-      `git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ${Buffer.from(`x-access-token:${ghToken}`).toString('base64')}"`,
-      { stdio: 'ignore' }
-    );
-
-    // Get the current user's GitHub username
-    const username = execSync('gh api user -q .login', { encoding: 'utf8' }).trim();
-    info(`\nConfiguring repository for ${username}...`);
-
-    // Set the remote URL
-    info('\nSetting remote URL...');
-    try {
-      // Check if remote already exists
-      try {
-        execSync('git remote get-url origin', { stdio: 'ignore' });
-        // Remote exists, ask user if they want to overwrite
-        const response = await toolbox.prompt.ask({
-          type: 'confirm',
-          name: 'overwriteRemote',
-          message: 'A remote "origin" is already configured. Would you like to overwrite it?'
-        });
-
-        if (!response.overwriteRemote) {
-          info('\nKeeping existing remote configuration.');
-          return null;
-        }
-
-        // Remove existing remote
-        execSync('git remote remove origin', { stdio: 'ignore' });
-      } catch (e) {
-        // Remote doesn't exist, continue
+      if (!response.overwriteRemote) {
+        info('\nKeeping existing remote configuration.');
+        return null;
       }
 
-      execSync(`git remote add origin https://github.com/${username}/${projectName}.git`, { stdio: 'ignore' });
-    } catch (e) {
-      error(`\nFailed to set remote URL. ${e.message}`);
-      return null;
+      run('git', ['remote', 'remove', 'origin']);
     }
 
-    // Push the code to the new repository
-    info('\nPushing code to the new repository...');
+    // Create the repository, add it as "origin" and push. gh supplies credentials for the push
+    // itself, so no token is ever written to the project's git config.
+    info('\nCreating new repository and pushing code...');
     try {
-      execSync(`git push -u origin ${execSync('git rev-parse --abbrev-ref HEAD')}`, { stdio: 'ignore' });
+      run('gh', ['repo', 'create', projectName, visibility, '--source', '.', '--remote', 'origin', '--push']);
     } catch (e) {
-      error(`\nFailed to push code to the new repository. ${e.message}`);
+      error(`\nFailed to create and push the new repository. ${e instanceof Error ? e.message : ''}`);
       return null;
     }
 
     // Get the repository URL
-    const repoUrl = execSync('gh repo view --json url -q .url', { encoding: 'utf8' }).trim();
-    return repoUrl;
+    return run('gh', ['repo', 'view', '--json', 'url', '-q', '.url']);
   } catch (err) {
     error('\nFailed to publish to GitHub.');
     if (err instanceof Error) {

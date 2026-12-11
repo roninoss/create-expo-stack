@@ -1,7 +1,7 @@
 import { Toolbox } from 'gluegun/build/types/domain/toolbox';
 import { cancel, confirm, isCancel, select } from '@clack/prompts';
 import { CliResults, PackageManager } from '../types';
-import { runSystemCommand } from './systemCommand';
+import { quoteShellArg, runSystemCommand } from './systemCommand';
 
 export async function easConfigure(
   cliResults: CliResults,
@@ -73,7 +73,7 @@ export async function easConfigure(
   }
 
   await runSystemCommand({
-    command: `cd ${projectName} && eas build:configure -p all`,
+    command: `cd ${quoteShellArg(projectName)} && eas build:configure -p all`,
     errorMessage: 'Error configuring EAS',
     stdio: 'inherit',
     toolbox
@@ -84,7 +84,7 @@ export async function easConfigure(
   info(`Now we'll generate the native code for your project`);
 
   await runSystemCommand({
-    command: `cd ${projectName} && ${packageManager} run prebuild`,
+    command: `cd ${quoteShellArg(projectName)} && ${packageManager} run prebuild`,
     errorMessage: 'Error generating native code',
     stdio: 'inherit',
     toolbox

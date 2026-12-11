@@ -4,7 +4,7 @@ import path from 'path';
 import { CliResults } from '../types';
 import { nativewindUIOptions } from '../constants';
 import { getPackageManagerRunnerX } from './getPackageManager';
-import { ONLY_ERRORS, runSystemCommand } from './systemCommand';
+import { ONLY_ERRORS, quoteShellArg, runSystemCommand } from './systemCommand';
 import { spinner } from '@clack/prompts';
 
 function warnAboutSkippedNativewindUIPatch(toolbox: GluegunToolbox, patchName: string) {
@@ -141,8 +141,8 @@ export async function generateNWUI(cliResults: CliResults, toolbox: GluegunToolb
   s.start(`Adding nativewindui components...`);
 
   const flags = cliResults.flags.noInstall
-    ? `--yes --no-install --quiet -d ${cliResults.projectName}`
-    : `--yes --quiet -d ${cliResults.projectName}`;
+    ? `--yes --no-install --quiet -d ${quoteShellArg(cliResults.projectName)}`
+    : `--yes --quiet -d ${quoteShellArg(cliResults.projectName)}`;
 
   // --yes accepts installing packages without prompting
   const runCommand = runnerType === 'npx' ? `${runnerType} --yes` : runnerType;
