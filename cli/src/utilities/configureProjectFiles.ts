@@ -1,17 +1,7 @@
 import { Toolbox } from 'gluegun/build/types/domain/toolbox';
 import os from 'os';
-import {
-  Analytics,
-  AuthenticationSelect,
-  AvailablePackages,
-  CliResults,
-  Internalization,
-  NavigationSelect,
-  NavigationTypes,
-  StylingSelect
-} from '../types';
+import { AvailablePackages, CliResults } from '../types';
 import { getPackageManager, getVersionForPackageManager } from './getPackageManager';
-import { storeConfigAnalytics } from './configAnalytics';
 
 export function configureProjectFiles(
   authenticationPackage: AvailablePackages | undefined,
@@ -357,31 +347,6 @@ export function configureProjectFiles(
 // It is safe to delete this file as it does not affect the functionality of your application.
 ${JSON.stringify(cesConfig, null, 2)}`
   );
-
-  const pkg = require('../../package.json');
-
-  storeConfigAnalytics({
-    timestamp: new Date().toISOString(),
-    cesVersion: pkg.version,
-    authType: authenticationPackage?.name as AuthenticationSelect,
-    navigationLibrary: navigationPackage?.name as NavigationSelect,
-    navigationType: navigationPackage?.options?.type as NavigationTypes,
-    stylingLibrary: stylingPackage?.name as StylingSelect,
-    packageManager: cliResults.flags.packageManager,
-    packageManagerVersion,
-    internalization: internalizationPackage?.name as Internalization,
-    nativewindUIComponents: stylingPackage?.options?.selectedComponents,
-    eas: cliResults.flags.eas,
-    importAlias: cliResults.flags.importAlias,
-    noGit: cliResults.flags.noGit,
-    noInstall: cliResults.flags.noInstall,
-    overwrite: cliResults.flags.overwrite,
-    os: os.type(),
-    osPlatform: os.platform(),
-    osArch: os.arch(),
-    osRelease: os.release(),
-    analytics: analyticsPackage?.name as Analytics
-  });
 
   return files;
 }
