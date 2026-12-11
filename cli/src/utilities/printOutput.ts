@@ -142,7 +142,7 @@ export async function printOutput(
     // Use --no-config to prevent using project's config (that may have plugins/dependencies)
     await runSystemCommand({
       toolbox,
-      command: `${runnerType} prettier "${projectName}/**/*.{json,js,jsx,ts,tsx}" --no-config --write`,
+      command: `${runnerType} prettier ${quoteShellArg(`${projectName}/**/*.{json,js,jsx,ts,tsx}`)} --no-config --write`,
       errorMessage: 'Error formatting code',
       stdio: ONLY_ERRORS
     });
