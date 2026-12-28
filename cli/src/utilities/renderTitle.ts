@@ -1,4 +1,3 @@
-import figlet from 'figlet';
 import gradient from 'gradient-string';
 
 import { TITLE_TEXT } from '../constants';
@@ -26,24 +25,32 @@ export async function renderTitle(toolbox: Toolbox) {
     print: { error }
   } = toolbox;
 
-  await figlet.text(
-    TITLE_TEXT,
-    {
-      font: 'Standard',
-      horizontalLayout: 'fitted',
-      verticalLayout: 'fitted',
-      width: 45,
-      whitespaceBreak: true
-    },
-    (err, data) => {
-      if (err) {
-        error('Something went wrong...');
-        return;
-      }
+  try {
+    // Load figlet lazily: a broken figlet build (see #617) throws while the
+    // module is being required, and the title should never crash the CLI.
+    const { default: figlet } = await import('figlet');
 
-      console.log(cesGradient.multiline(data));
-    }
-  );
+    await figlet.text(
+      TITLE_TEXT,
+      {
+        font: 'Standard',
+        horizontalLayout: 'fitted',
+        verticalLayout: 'fitted',
+        width: 45,
+        whitespaceBreak: true
+      },
+      (err, data) => {
+        if (err) {
+          error('Something went wrong...');
+          return;
+        }
+
+        console.log(cesGradient.multiline(data));
+      }
+    );
+  } catch {
+    console.log(cesGradient.multiline(TITLE_TEXT));
+  }
 
   // TODO: this is hacky, figure out a way to do this better
   // set timeout for 1 second so that the title can render before the CLI runs
