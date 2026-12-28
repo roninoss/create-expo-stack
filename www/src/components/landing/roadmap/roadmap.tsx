@@ -106,7 +106,7 @@ export default function Roadmap() {
             We&apos;re always open to new ideas and feedback over{" "}
             <a
               className="font-bold bg-orange-200/30 px-2 py-0.5 rounded-3xl text-white hover:text-orange-300 hover:decoration-wavy underline hover:decoration-orange-300 duration-300 hover:py-3"
-              href="https://rn.new/discord"
+              href="https://createexpostack.com/discord"
               target="_blank"
               rel="noopener noreferrer"
             >

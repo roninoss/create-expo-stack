@@ -20,7 +20,7 @@ There are three main things you can usually contribute to:
 
 > Keep in mind, that you should not change the underlying dependencies that handle a specific part of the stack (eg.: you should not change an existing template for a configuration you are trying to introduce as it may have downstream effects on any existing configurations).
 
-- **Landing page**: Occasionally, the [landing page](https://expostack.dev) needs to be updated with new testimonials, a new terminal recording, and/or new configurations that we support.
+- **Landing page**: Occasionally, the [landing page](https://createexpostack.com) needs to be updated with new testimonials, a new terminal recording, and/or new configurations that we support.
 
 - **Bug fixes/reports**: If you think you've found a bug or some unexpected behavior in the CLI application or the scaffolded apps, you're welcome to raise an issue and/or PR with a bug description and/or fix.
 

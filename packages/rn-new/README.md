@@ -1,6 +1,8 @@
 # Create Expo Stack CLI
 
-[![Discord](https://img.shields.io/discord/1173879003191459860?color=%235865F2&label=Discord&logo=discord&logoColor=%23fff)](https://expostack.dev/discord)
+> `rn-new` is an alias for [`create-expo-stack`](https://www.npmjs.com/package/create-expo-stack). Use `npx create-expo-stack@latest`.
+
+[![Discord](https://img.shields.io/discord/1173879003191459860?color=%235865F2&label=Discord&logo=discord&logoColor=%23fff)](https://createexpostack.com/discord)
 [![NPM version][npm-image]][npm-url]
 [![Downloads][downloads-image]][npm-url]
 
@@ -9,7 +11,7 @@
 </p>
 
 <p align="center">
-  Get started by running <code>npx rn-new@latest</code>
+  Get started by running <code>npx create-expo-stack@latest</code>
 
 <p align="center">
   🎉 Over 100k Expo projects generated using CES! 🎉
@@ -19,13 +21,13 @@
 Support this project by <a href="https://github.com/sponsors/roninoss" target="_blank">becoming a sponsor</a>. Your logo will show up here with a link to your website.
 
 <a href="https://galaxies.dev/" target="_blank" style="margin-top: 10px;margin-right: 10px; margin-bottom: 10px;" >
-  <img src="https://expostack.dev/galaxies-logo.svg"  style="border-radius: 50%;">
+  <img src="https://createexpostack.com/galaxies-logo.svg"  style="border-radius: 50%;">
 </a>
 <a href="https://expo.dev/" target="_blank" style="margin: 10px;">
-  <img src="https://expostack.dev/expo-logo.svg"  style="border-radius: 50%;">
+  <img src="https://createexpostack.com/expo-logo.svg"  style="border-radius: 50%;">
 </a>
 <a href="https://paradigmpost.com" target="_blank" style="margin: 10px;">
-  <img src="https://expostack.dev/paradigmpost.png" height="64" width="64" style="border-radius: 50%;">
+  <img src="https://createexpostack.com/paradigmpost.png" height="64" width="64" style="border-radius: 50%;">
 </a>
 <a href="https://github.com/4ndrs" target="_blank" style="margin: 10px;">
   <img src="https://avatars.githubusercontent.com/u/31898900?v=4" height="64" width="64" style="border-radius: 50%;">
@@ -47,7 +49,7 @@ You can also use flags such as `--noInstall`, `--noGit`, and `--default` in orde
 
 To get started, use npx to run the CLI tool. You will be prompted to opt into the features you want to use.
 
-`npx rn-new@latest`
+`npx create-expo-stack@latest`
 
 <img src="https://github.com/roninoss/create-expo-stack/assets/5482800/e709dd66-cb9b-463c-91f9-b842bb80585c" />
 

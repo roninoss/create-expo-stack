@@ -22,9 +22,9 @@ export const TWITTER_URL = `https://twitter.com/danstepanov`;
 
 export const EDIT_URL = `https://github.com/roninoss/create-expo-stack`;
 
-export const COMMUNITY_INVITE_URL = `https://rn.new/discord`;
+export const COMMUNITY_INVITE_URL = `https://createexpostack.com/discord`;
 
-export const CREATE_EXPO_STACK_URL = `https://rn.new/`;
+export const CREATE_EXPO_STACK_URL = `https://createexpostack.com/`;
 
 // See "Algolia" section of the README for more information.
 export const ALGOLIA = {
@@ -34,10 +34,7 @@ export const ALGOLIA = {
 };
 
 export type OuterHeaders =
-  | "Create Expo Stack"
-  | "Getting Started"
-  | "Deployment"
-  | "Usage";
+  "Create Expo Stack" | "Getting Started" | "Deployment" | "Usage";
 
 export interface SidebarItem<
   TCode extends KnownLanguageCode = KnownLanguageCode,

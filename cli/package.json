@@ -7,7 +7,7 @@
     "url": "https://github.com/roninoss/create-expo-stack.git",
     "directory": "cli"
   },
-  "homepage": "https://rn.new",
+  "homepage": "https://createexpostack.com",
   "license": "MIT",
   "types": "build/types/types.d.ts",
   "bin": {

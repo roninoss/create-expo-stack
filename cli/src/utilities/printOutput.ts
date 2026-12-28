@@ -294,11 +294,11 @@ export async function printOutput(
 
   if (!flags.publish) {
     info('To create a GitHub repository for this project, run:');
-    highlight('npx rn-new --publish');
+    highlight('npx create-expo-stack --publish');
     info(``);
   }
 
   outro(
-    `If you're looking to move even faster, the team at Ronin can help you build it:\n- https://ronindevs.com/?utm_source=rn_new&utm_medium=cli`
+    `If you're looking to move even faster, the team at Ronin can help you build it:\n- https://ronindevs.com/?utm_source=create_expo_stack&utm_medium=cli`
   );
 }
