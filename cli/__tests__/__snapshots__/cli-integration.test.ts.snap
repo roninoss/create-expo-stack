@@ -1009,6 +1009,7 @@ exports[`generates a project with --nativewind --expo-router --no-install --bun 
 exports[`generates a project with --nativewindui --bun --overwrite: --nativewindui, --bun, --overwrite-package-json 1`] = `
 {
   "dependencies": {
+    "@bsky.app/react-native-uitextview": "",
     "@expo/log-box": "",
     "@expo/react-native-action-sheet": "",
     "@expo/vector-icons": "",
@@ -1186,6 +1187,7 @@ exports[`generates a project with --nativewindui --bun --overwrite: --nativewind
 exports[`generates a project with --nativewindui --no-install --bun --overwrite: --nativewindui, --no-install, --bun, --overwrite-package-json 1`] = `
 {
   "dependencies": {
+    "@bsky.app/react-native-uitextview": "",
     "@expo/log-box": "",
     "@expo/react-native-action-sheet": "",
     "@expo/vector-icons": "",
@@ -1363,6 +1365,7 @@ exports[`generates a project with --nativewindui --no-install --bun --overwrite:
 exports[`generates a project with --nativewindui --blank --bun --overwrite: --nativewindui, --blank, --bun, --overwrite-package-json 1`] = `
 {
   "dependencies": {
+    "@bsky.app/react-native-uitextview": "",
     "@expo/log-box": "",
     "@expo/vector-icons": "",
     "@react-navigation/elements": "",
@@ -1513,6 +1516,7 @@ exports[`generates a project with --nativewindui --blank --bun --overwrite: --na
 exports[`generates a project with --nativewindui --blank --no-install --bun --overwrite: --nativewindui, --blank, --no-install, --bun, --overwrite-package-json 1`] = `
 {
   "dependencies": {
+    "@bsky.app/react-native-uitextview": "",
     "@expo/log-box": "",
     "@expo/vector-icons": "",
     "@react-navigation/elements": "",
