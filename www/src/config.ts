@@ -63,7 +63,7 @@ export const AUTHORS = [
     alt: "vadim",
     testimonial: `Next time you start a new expo project, just run:
     
-    $ npx create-expo-stack`,
+    $ npx rn-new`,
   },
   {
     name: "Ansh",

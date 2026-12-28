@@ -1,7 +1,5 @@
 # Create Expo Stack CLI
 
-> `rn-new` is an alias for [`create-expo-stack`](https://www.npmjs.com/package/create-expo-stack). Use `npx create-expo-stack@latest`.
-
 [![Discord](https://img.shields.io/discord/1173879003191459860?color=%235865F2&label=Discord&logo=discord&logoColor=%23fff)](https://createexpostack.com/discord)
 [![NPM version][npm-image]][npm-url]
 [![Downloads][downloads-image]][npm-url]
@@ -11,7 +9,7 @@
 </p>
 
 <p align="center">
-  Get started by running <code>npx create-expo-stack@latest</code>
+  Get started by running <code>npx rn-new@latest</code>
 
 <p align="center">
   🎉 Over 100k Expo projects generated using CES! 🎉
@@ -49,7 +47,7 @@ You can also use flags such as `--noInstall`, `--noGit`, and `--default` in orde
 
 To get started, use npx to run the CLI tool. You will be prompted to opt into the features you want to use.
 
-`npx create-expo-stack@latest`
+`npx rn-new@latest`
 
 <img src="https://github.com/roninoss/create-expo-stack/assets/5482800/e709dd66-cb9b-463c-91f9-b842bb80585c" />
 
