@@ -1,5 +1,11 @@
 # create-expo-stack
 
+## 2.23.5
+
+### Patch Changes
+
+- c2c3583: Point the CLI, docs, and website links back to createexpostack.com.
+
 ## 2.23.4
 
 ### Patch Changes
