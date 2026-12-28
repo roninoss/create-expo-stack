@@ -5,7 +5,7 @@ const CopyCommandButton = () => {
 
   function toggleIcon() {
     setDelayedCopyText();
-    copy("npx rn-new@latest");
+    copy("npx create-expo-stack@latest");
   }
 
   return (
@@ -16,7 +16,7 @@ const CopyCommandButton = () => {
         title="Copy the command to get started"
         id="command"
       >
-        <code id="command-text">npx rn-new@latest</code>
+        <code id="command-text">npx create-expo-stack@latest</code>
         {!value ? (
           <svg
             id="copy-icon"

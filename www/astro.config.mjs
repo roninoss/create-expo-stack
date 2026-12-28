@@ -5,7 +5,7 @@ import vercel from "@astrojs/vercel/static";
 
 // https://astro.build/config
 export default defineConfig({
-  site: `https://rn.new/`,
+  site: `https://createexpostack.com/`,
   vite: {
     ssr: {
       noExternal: ["lucide-astro"],

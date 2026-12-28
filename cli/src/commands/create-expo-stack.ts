@@ -347,7 +347,7 @@ const command: GluegunCommand = {
 
         // Function that outputs a string given the CLI results and the packageManager. The outputted string should be a command that can be run to recreate the project
         const generateRerunScript = (cliResults: CliResults) => {
-          let script = `npx rn-new@latest ${quoteShellArg(cliResults.projectName)} `;
+          let script = `npx create-expo-stack@latest ${quoteShellArg(cliResults.projectName)} `;
 
           const isNativewindUISelected = cliResults.packages.some((p) => p.name === 'nativewindui');
 

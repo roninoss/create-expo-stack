@@ -7,7 +7,7 @@
     "url": "https://github.com/roninoss/create-expo-stack.git",
     "directory": "packages/rn-new"
   },
-  "homepage": "https://rn.new",
+  "homepage": "https://createexpostack.com",
   "license": "MIT",
   "bin": "./bin/rn-new.js",
   "files": [
